@@ -349,7 +349,7 @@ for(let i=1;i<=TOTAL;i++){
 document.getElementById('strip').innerHTML=cells;
 const latest=weeks[weeks.length-1];
 document.getElementById('feat').innerHTML=`<div class="feat"><div class="art"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({length:90},(_,k)=>{const c=k%15,r=Math.floor(k/15);const z=1+r*.45;return `<circle cx="${200+(c-7)*44/z}" cy="${150+60/z}" r="${5/z}" fill="#fff" opacity="${(.75-r*.1).toFixed(2)}"/>`}).join('')}<text x="200" y="104" text-anchor="middle" fill="#fff" font-family="Open Sans,sans-serif" font-weight="700" font-size="34">Week ${latest.n}</text></svg></div><div class="txt"><span class="pill">${latest.live?'In progress':'Latest'} · ${esc(latest.range)}</span><h3>${esc(latest.title)}</h3><p>${esc(latest.story[0])}</p><div class="btns"><a class="btn" href="#week-${latest.n}">Read week ${latest.n} →</a></div></div></div>`;
-const rev=weeks.slice(0,-1);
+const rev=weeks;
 const soon=[1,2,3].map(k=>CURRENT+k).filter(n=>n<=TOTAL).map(n=>`<div class="card soon"><div class="wk"><b>Week ${n}</b></div><h3>Not written yet</h3><p>This chapter appears once the week is logged.</p></div>`);
 document.getElementById('grid').innerHTML=rev.map(w=>`<a class="card" href="#week-${w.n}"><div class="wk"><b>Week ${w.n}</b><span>${esc(w.range)}</span></div><h3>${esc(w.title)}</h3><p>${esc(w.story[0])}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></a>`).join('')+soon.join('');
 const R=document.getElementById('reader'),rd=document.getElementById('rd');
